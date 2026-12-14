@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Speed read anything, one word at a time.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Snowy Reader">
+  <title>Snowy Reader</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+
+  <!-- LIBRARY -->
+  <section id="view-library" class="view">
+    <header class="bar">
+      <h1 class="brand">Snowy<span>Reader</span></h1>
+    </header>
+    <main class="scroll">
+      <button id="resume" class="resume" hidden>
+        <span class="resume-label">Continue reading</span>
+        <span class="resume-title"></span>
+      </button>
+      <ul id="doc-list" class="doc-list"></ul>
+      <p id="empty" class="empty" hidden>No saved texts yet.<br>Tap <b>New text</b> to paste, type, or scan something.</p>
+    </main>
+    <footer class="dock">
+      <button id="btn-new" class="primary wide">+ New text</button>
+    </footer>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="view-editor" class="view" hidden>
+    <header class="bar">
+      <button id="editor-back" class="icon-btn" aria-label="Back">&#8249;</button>
+      <h2 id="editor-heading">New text</h2>
+      <span class="spacer"></span>
+    </header>
+    <main class="editor">
+      <input id="title-input" class="field" placeholder="Title (optional)" autocomplete="off">
+      <textarea id="text-input" class="field" placeholder="Type or paste text here…"></textarea>
+      <div class="row">
+        <button id="btn-paste" class="ghost">Paste</button>
+        <label class="ghost btn" for="ocr-input">Scan photo</label>
+        <input type="file" id="ocr-input" accept="image/*" hidden>
+        <button id="btn-clear" class="ghost">Clear</button>
+      </div>
+      <div id="ocr-status" class="ocr-status" hidden>
+        <progress id="ocr-progress" max="1" value="0"></progress>
+        <span id="ocr-msg">Loading OCR…</span>
+      </div>
+      <p id="word-count" class="muted small">0 words</p>
+    </main>
+    <footer class="dock">
+      <button id="btn-save" class="primary wide">Save &amp; read</button>
+    </footer>
+  </section>
+
+  <!-- READER -->
+  <section id="view-reader" class="view" hidden>
+    <header class="bar">
+      <button id="reader-back" class="icon-btn" aria-label="Back to library">&#8249;</button>
+      <h2 id="reader-title"></h2>
+      <button id="btn-settings" class="icon-btn" aria-label="Reader settings">Aa</button>
+    </header>
+
+    <main class="reader">
+      <div id="stage" class="stage" role="button" tabindex="0" aria-label="Tap to play or pause">
+        <div class="frame">
+          <span class="tick top"></span>
+          <span class="pre" id="w-pre"></span><span class="pivot" id="w-pivot"></span><span class="post" id="w-post"></span>
+          <span class="tick bottom"></span>
+        </div>
+        <p id="hint" class="hint">Tap to start</p>
+      </div>
+      <p id="context" class="context"></p>
+    </main>
+
+    <footer class="reader-dock">
+      <div class="progress-row">
+        <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Position">
+        <div class="progress-meta"><span id="pos-label">0 / 0</span><span id="time-left">0:00 left</span></div>
+      </div>
+      <div class="controls">
+        <button id="btn-prev" class="ctrl" aria-label="Previous sentence">&#9198;</button>
+        <button id="btn-back" class="ctrl" aria-label="Back 10 words">&#8634;</button>
+        <button id="btn-play" class="ctrl play" aria-label="Play">&#9654;</button>
+        <button id="btn-fwd" class="ctrl" aria-label="Forward 10 words">&#8635;</button>
+        <button id="btn-next" class="ctrl" aria-label="Next sentence">&#9197;</button>
+      </div>
+      <div class="wpm-row">
+        <button id="wpm-down" class="step" aria-label="Slower">&minus;</button>
+        <input type="range" id="wpm" min="100" max="1000" step="25" value="300" aria-label="Words per minute">
+        <button id="wpm-up" class="step" aria-label="Faster">+</button>
+        <output id="wpm-out">300 wpm</output>
+      </div>
+    </footer>
+
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-card">
+        <h3>Reader settings</h3>
+        <label class="setting">
+          <span>Word size</span>
+          <input type="range" id="font-scale" min="0.7" max="1.6" step="0.05" value="1">
+        </label>
+        <label class="setting toggle">
+          <span>Pause at punctuation</span>
+          <input type="checkbox" id="opt-punct" checked>
+        </label>
+        <label class="setting toggle">
+          <span>Slow down on long words</span>
+          <input type="checkbox" id="opt-long" checked>
+        </label>
+        <label class="setting toggle">
+          <span>Ease in when starting</span>
+          <input type="checkbox" id="opt-ramp" checked>
+        </label>
+        <label class="setting toggle">
+          <span>Show sentence when paused</span>
+          <input type="checkbox" id="opt-context" checked>
+        </label>
+        <button id="btn-edit" class="ghost wide">Edit this text</button>
+        <button id="sheet-close" class="primary wide">Done</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>
