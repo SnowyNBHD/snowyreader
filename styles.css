@@ -116,7 +116,8 @@ button, .btn {
 .field:focus { border-color: var(--red); }
 textarea.field { flex: 1; min-height: 120px; resize: none; line-height: 1.5; font-size: 16px; }
 input.field { font-size: 16px; }
-.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.row .ghost { padding: 12px 6px; }
 .ocr-status { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--muted); }
 .ocr-status progress { flex: 1; height: 6px; accent-color: var(--pivot); }
 .muted { color: var(--muted); }

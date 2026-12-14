@@ -1,5 +1,5 @@
 // Offline support: app shell is precached; CDN assets (OCR engine) are cached on first use.
-const VERSION = 'snowy-v1';
+const VERSION = 'snowy-v2';
 const SHELL = [
   '/',
   '/index.html',
@@ -8,6 +8,7 @@ const SHELL = [
   '/db.js',
   '/rsvp.js',
   '/ocr.js',
+  '/pdfimport.js',
   '/manifest.webmanifest',
   '/icons/icon.svg',
   '/icons/icon-192.png',

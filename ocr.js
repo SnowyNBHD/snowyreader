@@ -32,6 +32,7 @@ function getWorker() {
 
 // Big phone photos make OCR slow; shrink to a sensible size first.
 async function prepareImage(file) {
+  if (typeof HTMLCanvasElement !== 'undefined' && file instanceof HTMLCanvasElement) return file;
   try {
     const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
     const scale = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));

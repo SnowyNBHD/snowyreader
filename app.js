@@ -262,6 +262,40 @@ $('ocr-input').addEventListener('change', async (e) => {
   }
 });
 
+$('pdf-input').addEventListener('change', async (e) => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const status = $('ocr-status');
+  const bar = $('ocr-progress');
+  const msg = $('ocr-msg');
+  status.hidden = false;
+  bar.removeAttribute('value');
+  msg.textContent = 'Loading PDF reader…';
+  $('btn-save').disabled = true;
+  try {
+    const { extractPdf } = await import('./pdfimport.js');
+    const { text, pages, ocr } = await extractPdf(file, ({ msg: m, progress }) => {
+      msg.textContent = m;
+      if (progress === null) bar.removeAttribute('value'); else bar.value = progress;
+    });
+    if (!text) {
+      toast('No text found in that PDF');
+    } else {
+      if (!titleInput.value.trim()) {
+        titleInput.value = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+      }
+      insertText(text);
+      toast(`Added ${countWords(text).toLocaleString()} words from ${pages} page${pages === 1 ? '' : 's'}${ocr ? ' (OCR)' : ''}`);
+    }
+  } catch (err) {
+    toast(err && err.message ? err.message : 'Could not read that PDF');
+  } finally {
+    status.hidden = true;
+    $('btn-save').disabled = false;
+  }
+});
+
 $('btn-save').addEventListener('click', async () => {
   const text = textInput.value.trim();
   if (!text) return toast('Add some text first');
